@@ -1,6 +1,8 @@
-# CompraTudo
+# ComparaTudo
 
 Comparador de preços de demonstração: https://atletico-barreiraense.github.io/compratudo/
+
+O nome é ComparaTudo; o endereço continua `compratudo` para os links antigos não pararem de funcionar.
 
 - **Produtos e preços:** ficam todos em `js/produtos.js`. São exemplos digitados à mão; o site não consulta as lojas.
 - **Páginas:** um arquivo `.html` e um `.js` (na pasta `js/`) para cada uma. O que é comum fica em `js/comum.js`.

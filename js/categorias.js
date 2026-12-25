@@ -28,7 +28,7 @@ function mostrar() {
   const lista = daCategoria().filter((p) => (marcas.length === 0 || marcas.includes(p.marca)) && p.preco >= faixa.de && p.preco <= faixa.ate);
   const titulo = CATEGORIAS[categoriaAtual()] || 'Todos os produtos';
   $('categoryTitle').textContent = titulo;
-  document.title = `${titulo} — CompraTudo`;
+  document.title = `${titulo} — ComparaTudo`;
   $('resultCount').textContent = `${lista.length} ${lista.length === 1 ? 'produto encontrado' : 'produtos encontrados'}.`;
   $('categoryGrid').replaceChildren(...lista.map((p) => cartao(p)));
   $('noResult').classList.toggle('hidden', lista.length > 0);

@@ -1,10 +1,10 @@
 const p = acharProduto(new URLSearchParams(location.search).get('id'));
 
 if (!p) {
-  document.title = 'Produto não encontrado — CompraTudo';
+  document.title = 'Produto não encontrado — ComparaTudo';
   $('notFound').classList.remove('hidden');
 } else {
-  document.title = `${p.nome} — CompraTudo`;
+  document.title = `${p.nome} — ComparaTudo`;
   $('breadcrumbCat').textContent = CATEGORIAS[p.categoria];
   $('breadcrumbCat').href = `categorias.html?cat=${p.categoria}`;
   $('productImage').src = p.foto;
