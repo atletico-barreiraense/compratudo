@@ -4,29 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Histórico de Preços e Alertas — CompraTudo</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Fonte -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Estilos e Animações Unificados -->
-    <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            -webkit-tap-highlight-color: transparent; 
-        }
-        @keyframes pageIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .page-transition {
-            animation: pageIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased page-transition pb-20">
+<body class="font-sans bg-slate-950 text-slate-100 antialiased page-transition pb-20">
 
     <!-- HEADER -->
     <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
@@ -35,24 +18,26 @@
                 <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg">⚡</div>
                 <span>COMPARA<span class="text-blue-500">TUDO</span></span>
             </a>
-            <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-xs transition border border-slate-800 active:scale-95">
-                ← Voltar para a Home
+            <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 whitespace-nowrap text-slate-300 font-bold text-xs transition border border-slate-800 active:scale-95">
+                ← Voltar
             </a>
         </div>
     </header>
 
+    <p class="bg-amber-400/10 border-b border-amber-400/20 text-amber-200 text-[11px] md:text-xs text-center px-4 py-2">Site de demonstração: os preços são exemplos e podem estar diferentes nas lojas.</p>
+
     <main class="container mx-auto px-4 py-10 max-w-5xl">
         <div class="mb-8">
-            <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-bold px-3 py-1 rounded-full uppercase">Inteligência de Mercado</span>
-            <h1 class="text-3xl font-black text-white mt-3">Monitor de Variação e Alerta de Preços</h1>
-            <p class="text-slate-400 text-sm mt-1">Veja o comportamento dos valores nos últimos meses e configure um alerta para ser avisado quando abaixar.</p>
+            <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-bold px-3 py-1 rounded-full uppercase">Metas de preço</span>
+            <h1 class="text-3xl font-black text-white mt-3">Quanto você quer pagar?</h1>
+            <p class="text-slate-400 text-sm mt-1">Guarde aqui o preço que você quer pagar por cada produto.</p>
         </div>
 
         <!-- CARD PRINCIPAL DE ALERTA -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div class="md:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl">
                 <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                    <span>📈</span> Histórico: Galaxy S23 5G 128GB
+                    <span>📈</span> Gráfico ilustrativo: Galaxy S23
                 </h2>
                 
                 <!-- Gráfico Simulado Visualmente -->
@@ -66,39 +51,44 @@
                         <div class="w-12 bg-emerald-500 rounded-t-lg h-[30%] shadow-lg shadow-emerald-500/50"></div>
                     </div>
                     <div class="relative z-10 flex justify-between text-xs font-bold text-slate-400 border-b border-slate-800 pb-2">
-                        <span>Média Geral: R$ 4.400</span>
-                        <span class="text-emerald-400 font-black">Menor Preço Atual: R$ 3.899</span>
+                        <span>Exemplo, sem dados reais</span>
+                        <span class="text-emerald-400 font-black">Preço de exemplo: R$ 3.899</span>
                     </div>
                     <div class="relative z-10 flex justify-between text-[11px] text-slate-500 pt-2 font-semibold">
-                        <span>Outubro</span><span>Novembro</span><span>Dezembro</span><span>Janeiro</span><span>Fevereiro</span><span>Março (Atual)</span>
+                        <span>Out</span><span>Nov</span><span>Dez</span><span>Jan</span><span>Fev</span><span>Mar</span>
                     </div>
                 </div>
             </div>
 
-            <!-- FORMULÁRIO DE ALERTA DE PREÇO -->
-            <div class="bg-gradient-to-br from-blue-900/30 to-slate-900 border border-blue-500/30 rounded-3xl p-6 md:p-8 shadow-xl flex flex-col justify-between">
+            <!-- META DE PREÇO -->
+            <form id="alertForm" class="bg-gradient-to-br from-blue-900/30 to-slate-900 border border-blue-500/30 rounded-3xl p-6 md:p-8 shadow-xl flex flex-col justify-between">
                 <div>
-                    <span class="text-2xl mb-2 block">🔔</span>
-                    <h3 class="text-lg font-bold text-white mb-1">Criar Alerta de Preço</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed mb-6">Não quer comprar agora? Digite quanto deseja pagar e te avisamos.</p>
-                    
+                    <span class="text-2xl mb-2 block">🎯</span>
+                    <h2 class="text-lg font-bold text-white mb-1">Guardar uma meta</h2>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-6">A meta fica só neste aparelho. O site não envia e-mail nem avisos.</p>
                     <div class="space-y-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-400 mb-1">Seu E-mail</label>
-                            <input type="email" placeholder="seu@email.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                            <label for="alertProduct" class="block text-xs font-bold text-slate-400 mb-1">Produto</label>
+                            <select id="alertProduct" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500"></select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-400 mb-1">Preço Desejado (R$)</label>
-                            <input type="text" placeholder="Ex: 3.500,00" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                            <label for="alertPrice" class="block text-xs font-bold text-slate-400 mb-1">Preço desejado (R$)</label>
+                            <input id="alertPrice" type="text" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="Ex: 3.500,00" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
                         </div>
                     </div>
                 </div>
-
-                <button onclick="alert('Alerta criado com sucesso! Enviaremos um e-mail assim que o preço atingir a meta.')" class="mt-6 w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-extrabold py-3 rounded-xl text-xs transition shadow-lg shadow-amber-400/20">
-                    Ativar Alerta Grátis
-                </button>
-            </div>
+                <p id="alertMessage" role="status" class="mt-4 text-xs text-amber-200 min-h-[1rem]"></p>
+                <button type="submit" class="mt-2 w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-extrabold py-3 rounded-xl text-xs transition shadow-lg shadow-amber-400/20">Guardar meta</button>
+            </form>
         </div>
+
+        <section id="goals" class="hidden">
+            <h2 class="text-lg font-bold text-white mb-4">Suas metas</h2>
+            <ul id="goalList" class="space-y-3"></ul>
+        </section>
     </main>
+    <script src="js/produtos.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/historico.js"></script>
 </body>
 </html>

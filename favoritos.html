@@ -4,29 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meus Favoritos — CompraTudo</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Fonte -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Estilos e Animações -->
-    <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            -webkit-tap-highlight-color: transparent; 
-        }
-        @keyframes pageIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .page-transition {
-            animation: pageIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased page-transition pb-20">
+<body class="font-sans bg-slate-950 text-slate-100 antialiased page-transition pb-20">
 
     <!-- HEADER -->
     <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
@@ -35,16 +18,18 @@
                 <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg">⚡</div>
                 <span>COMPARA<span class="text-blue-500">TUDO</span></span>
             </a>
-            <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-xs transition border border-slate-800 active:scale-95">
-                ← Voltar para a Home
+            <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 whitespace-nowrap text-slate-300 font-bold text-xs transition border border-slate-800 active:scale-95">
+                ← Voltar
             </a>
         </div>
     </header>
 
+    <p class="bg-amber-400/10 border-b border-amber-400/20 text-amber-200 text-[11px] md:text-xs text-center px-4 py-2">Site de demonstração: os preços são exemplos e podem estar diferentes nas lojas.</p>
+
     <main class="container mx-auto px-4 py-10 max-w-6xl">
         <div class="mb-8">
             <h1 class="text-3xl font-black text-white">Meus Produtos Favoritos 🤍</h1>
-            <p class="text-slate-400 text-sm mt-1">Acompanhe rapidamente os itens que você salvou para monitorar.</p>
+            <p class="text-slate-400 text-sm mt-1">Acompanhe rapidamente os itens que você salvou neste aparelho.</p>
         </div>
 
         <!-- Onde os favoritos salvos vão aparecer -->
@@ -61,51 +46,8 @@
         </div>
     </main>
 
-    <script>
-        const favoritesList = document.getElementById('favoritesList');
-        const emptyFavorites = document.getElementById('emptyFavorites');
-        
-        const allProductsData = {
-            's23': { name: 'Smartphone Samsung Galaxy S23 5G 128GB Câmera Tripla', price: 'R$ 3.899,00', discount: '-15% OFF', link: 'produto.html?id=s23', img: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=80' },
-            'dell': { name: 'Notebook Dell Inspiron 15 Core i5 8GB SSD 256GB', price: 'R$ 3.199,00', discount: '', link: 'produto.html?id=dell', img: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=500&q=80' },
-            'tv': { name: 'Smart TV 50" Crystal UHD 4K Samsung', price: 'R$ 2.239,00', discount: '-20% OFF', link: 'produto.html?id=tv', img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=500&q=80' },
-            'ps5': { name: 'Console Sony PlayStation 5 Slim 1TB', price: 'R$ 3.699,00', discount: '', link: 'produto.html?id=ps5', img: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=500&q=80' }
-        };
-
-        let savedFavs = JSON.parse(localStorage.getItem('compraTudoFavs')) || [];
-
-        if (savedFavs.length === 0) {
-            emptyFavorites.classList.remove('hidden');
-        } else {
-            savedFavs.forEach(id => {
-                const prod = allProductsData[id];
-                if (prod) {
-                    favoritesList.innerHTML += `
-                        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 flex flex-col justify-between hover:border-blue-500/50 transition shadow-xl">
-                            <div>
-                                <div class="h-44 bg-slate-950 rounded-2xl flex items-center justify-center relative mb-3 overflow-hidden border border-slate-800">
-                                    <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover opacity-90">
-                                    ${prod.discount ? `<span class="absolute top-2 left-2 bg-rose-500 text-white text-[10px] px-2.5 py-1 rounded-xl font-extrabold">${prod.discount}</span>` : ''}
-                                </div>
-                                <h3 class="font-bold text-xs text-white line-clamp-2 mb-2">${prod.name}</h3>
-                                <p class="text-[10px] text-slate-400">A partir de:</p>
-                                <p class="text-lg font-black text-emerald-400">${prod.price}</p>
-                            </div>
-                            <div class="mt-4 flex gap-2">
-                                <a href="${prod.link}" class="flex-1 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-center py-2.5 rounded-xl font-bold text-xs transition shadow-md shadow-blue-600/30">Ver Ofertas</a>
-                                <button onclick="removeFav('${id}')" class="bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 px-3 py-2.5 rounded-xl text-xs transition border border-slate-700">❌</button>
-                            </div>
-                        </div>
-                    `;
-                }
-            });
-        }
-
-        function removeFav(id) {
-            savedFavs = savedFavs.filter(item => item !== id);
-            localStorage.setItem('compraTudoFavs', JSON.stringify(savedFavs));
-            location.reload();
-        }
-    </script>
+    <script src="js/produtos.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/favoritos.js"></script>
 </body>
 </html>
